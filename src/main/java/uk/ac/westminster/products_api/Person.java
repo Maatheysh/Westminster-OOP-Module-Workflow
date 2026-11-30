@@ -21,9 +21,7 @@ public class Person {
     private String email;
     private String information;
 
-    public Person() {
-    }
-
+    public Person() {}
     public Person(String name, String email) {
         this.name = name;
         this.email = email;

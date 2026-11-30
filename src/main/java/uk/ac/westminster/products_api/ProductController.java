@@ -1,16 +1,18 @@
 package uk.ac.westminster.products_api;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
 
 @RestController
 
 public class ProductController {
 
-    @Autowired
-    private ProductService productService;
+
+    private final ProductService productService;
+
+    public ProductController(ProductService productService) {
+        this.productService = productService;
+    }
 
     /*
      * Tutorial 02 Endpoint (Commented Out)[cite: 1]:
@@ -30,7 +32,7 @@ public class ProductController {
     // Tutorial 03 - Activity 3[cite: 2]:
     @GetMapping("/products/{id}")
     public Product getProductById(@PathVariable Long id) {
-        return productService.getProductById(id).orElse(null);
+        return productService.findById(id);
     }
 
     // Tutorial 03 - Activity 3[cite: 2]:
