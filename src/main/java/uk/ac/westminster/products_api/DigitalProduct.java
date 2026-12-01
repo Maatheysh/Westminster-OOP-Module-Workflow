@@ -6,6 +6,19 @@ public class DigitalProduct extends Product implements Discountable {
     private double discountedPrice;
 
 
+
+
+    // no-arg constructor — Jackson needs this to build
+    // an object from an incoming JSON request body
+    public DigitalProduct() {}
+
+    public DigitalProduct(Long id, String name, double price,
+                          String downloadUrl, double fileSizeMB) {
+        super(id, name, price);   // MUST be the first statement
+        this.downloadUrl = downloadUrl;
+        this.fileSizeMB = fileSizeMB;
+    }
+
     @Override
     public void applyDiscount(double rate){
         discountedPrice = getPrice()*(1-rate);
@@ -16,20 +29,8 @@ public class DigitalProduct extends Product implements Discountable {
         return discountedPrice;
     }
 
-    // no-arg constructor — Jackson needs this to build
-    // an object from an incoming JSON request body
-    public DigitalProduct() {
-
-    }
-
-    public DigitalProduct(Long id, String name, double price,
-                          String downloadUrl, double fileSizeMB) {
-        super(id, name, price);   // MUST be the first statement
-        this.downloadUrl = downloadUrl;
-        this.fileSizeMB = fileSizeMB;
-    }
-
     public String getDownloadUrl() {
+
         return downloadUrl;
     }
 
